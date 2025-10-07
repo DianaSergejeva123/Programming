@@ -137,3 +137,74 @@ console.log("Пример 17: ", str17.match(regex17));
 const regex18 = /cat|dog/g;
 const str18 = "I like cats and dogs.";
 console.log("Пример 18: ", str18.match(regex18));
+
+//19. Захват групп с помощью match()
+const regex19 = /(\w+)@(\w+\.\w+)/;
+const str19 = "test@example.com";
+const match19 = str19.match(regex19);
+console.log("Пример 19 (полное совпадение)", match19[0]);
+console.log("Пример 19 (группа 1)", match19[1]);
+console.log("Пример 19 (группа 2)", match19[2]);
+
+// Пример 19: Пример 19 (полное совпадение) test@example.com
+//            Пример 19 (группа 1) test
+//            Пример 19 (группа 2) example.com
+
+// 20. Метод replace() с регулярным выражением 
+// Заменяет найденное в строке по шаблону
+
+const regex20 = /-| /g;
+const str20 = "2025-10-01 12:00";
+console.log("Пример 20 ", str20.replace(regex20, ":"));
+
+// Пример 20. Пример 20  2025:10:01:12:00
+
+// Пример 21. Разделить строку на массив подстрок
+// метод split()
+
+const regex21 = /\d/g;
+const str21 = "item1item2item3";
+console.log("Пример 21 ", str21.split(regex21));
+
+// Пример 21. Пример 21  [ 'item', 'item', 'item', '' ]
+
+// Упражнение 1
+// Найти все слова JS в строке, не зависимо от регистра
+const exRegex1 = /js/gi;
+const exStr1 = "I love JS. js is awesome. Js is powerful";
+console.log("Упражнение 1 ", exStr1.match(exRegex1));
+
+// Ответ 1 Упражнение 1  [ 'JS', 'js', 'Js' ]
+
+// Упражнение 2
+// Проверить является ли номер телефона валидным.
+// валидный формат ХХХ-ХХХ-ХХХХ
+
+const exStr2_1 = "123-456-7890";
+const exStr2_2 = "123-456-789";
+const exRegex2 = /^\d{3}-\d{3}-\d{4}$/;
+console.log("Упражнение 2 (валидный)", exRegex2.test(exStr2_1));
+console.log("Упражнение 2 (невалидный)", exRegex2.test(exStr2_2));
+
+// Ответ 2 Упражнение 2  Упражнение 2 (валидный) true
+//                       Упражнение 2 (невалидный) false
+
+//Упражнение 3. Убрать лишние пробелы
+const exStr3 = "Hello     world,     this    is a   test.";
+console.log("Упражнение 3 ", exStr3.replace(/\s+/g, " "));
+
+//Упражнение 4. Валиция пароля
+//пароль доложен быть минимум 8 символов, сщдержать
+//хотя бы одну букву в нижнем регистре и одну в верхнем регистре
+
+const pass1 = 'aB12456';
+const pass2 = 'ab12456';
+const exRegex4 = /^(?=.[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+//^ - начало строки
+//(?=.[a-z]) - просмотр вперед - где в строке есть строчная буква
+//(?=.*[A-Z]) - просмотр вперед - где в строке есть заглавная буква
+//(?=.*\d) - ищем цифру
+//{8,} - строка не имеет 8 символов
+//$ - конец строки
+console.log("Упражнение 4 (валидный) ", exRegex4.test(pass1));
+console.log("Упражнение 4 (невалидный) ", exRegex4.test(pass2));
